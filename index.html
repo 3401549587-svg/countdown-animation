@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050816" />
+  <title>距离 2027 还有</title>
+  <meta name="description" content="一个纯前端、零依赖的倒计时动画：星光夜空、滚动数字、跨年烟花。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 夜空背景：星星闪烁 + 流星 + 跨年烟花 -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a" aria-hidden="true"></div>
+  <div class="aurora aurora-b" aria-hidden="true"></div>
+
+  <main class="stage">
+    <p class="eyebrow" id="eyebrow"><span class="dot" aria-hidden="true"></span>COUNTDOWN · 2027</p>
+    <h1 class="title" id="title">距离 2027 还有</h1>
+
+    <section class="countdown" id="countdown" aria-label="倒计时">
+      <div class="unit" data-unit="days">
+        <div class="digits" aria-hidden="true"></div>
+        <div class="label">天</div>
+      </div>
+      <div class="sep" aria-hidden="true"><i></i><i></i></div>
+      <div class="unit" data-unit="hours">
+        <div class="digits" aria-hidden="true"></div>
+        <div class="label">时</div>
+      </div>
+      <div class="sep" aria-hidden="true"><i></i><i></i></div>
+      <div class="unit" data-unit="minutes">
+        <div class="digits" aria-hidden="true"></div>
+        <div class="label">分</div>
+      </div>
+      <div class="sep" aria-hidden="true"><i></i><i></i></div>
+      <div class="unit" data-unit="seconds">
+        <div class="digits" aria-hidden="true"></div>
+        <div class="label">秒</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-text" id="progressText">已走过 0%</p>
+    </div>
+
+    <p class="hint" id="hint">目标时间：2027-01-01 00:00（本地时间）</p>
+  </main>
+
+  <!-- 自定义入口 -->
+  <button class="settings-toggle" id="settingsToggle" type="button" aria-label="自定义倒计时" aria-expanded="false" title="自定义倒计时">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.2"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"></path>
+    </svg>
+  </button>
+
+  <aside class="settings-panel" id="settingsPanel" aria-hidden="true" aria-label="自定义倒计时">
+    <h2>自定义</h2>
+    <label>
+      <span>标题文案</span>
+      <input id="inputTitle" type="text" maxlength="40" autocomplete="off" placeholder="例如：距离年会还有" />
+    </label>
+    <label>
+      <span>目标时间</span>
+      <input id="inputTarget" type="datetime-local" step="60" />
+    </label>
+    <p class="settings-tip">时间按你当前设备的本地时区解释；修改仅保存在本浏览器，也可用 URL 参数覆盖。</p>
+    <div class="settings-actions">
+      <button class="btn ghost" id="btnReset" type="button">恢复默认</button>
+      <button class="btn" id="btnApply" type="button">应用</button>
+    </div>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>
